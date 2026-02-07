@@ -1,0 +1,41 @@
+body {
+ font-family: "Quicksand", sans-serif;
+ font-size: 20px;
+ color: #FFDA95;
+ background-color: #F2A65A;
+ background-image: url('tanglawbg.png');
+ background-repeat: no-repeat;
+ background-size: cover;
+ background-position: center center; /* Centers the image horizontally and vertically */
+ background-attachment: fixed; /* Keeps the image fixed when scrolling */
+ padding: 8px;
+ text-align: center;
+}
+
+h1 {
+ color: white;
+ text-shadow: 2px 2px 5px #FFDA95;
+}
+
+button {
+ padding: 10px 20px;
+ font-family: "Quicksand", sans-serif;
+ font-size: 1rem;
+ font-weight: bold;
+ color: #F58549;
+ box-shadow: 10px 10px;
+ background-color: #FFDA95;
+ border: none;
+ border-radius: 5px;
+ cursor: pointer;
+}
+
+button:hover {
+ background-color: ;
+ color: white;
+}
+
+div.image::before {
+   margin: auto;
+}​
+

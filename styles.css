@@ -1,0 +1,53 @@
+body {
+ font-family: "Quicksand", sans-serif;
+ font-size: 20px;
+ color: #FFDA95;
+ background-color: #F2A65A;
+ padding: 8px;
+ text-align: center;
+ background-image: url('tanglawbg.png');
+ background-repeat: no-repeat;
+ background-size: cover;
+ background-position: center center; /* Centers the image horizontally and vertically */
+ background-attachment: fixed; /* Keeps the image fixed when scrolling */
+}
+
+h1 {
+ color: white;
+ text-shadow: 2px 2px 5px #FFDA95;
+}
+
+button {
+ padding: 10px 20px;
+ font-family: "Quicksand", sans-serif;
+ font-size: 1rem;
+ font-weight: bold;
+ box-shadow: 10px 10px;
+ background-color: #FFDA95;
+ color: #F58549;
+ border: none;
+ border-radius: 5px;
+ cursor: pointer;
+}
+
+button:hover {
+ background-color: ;
+ color: white;
+}
+
+div { 
+ display: block;
+ background-color: #ffbe69;
+ background-image: url("https://www.shutterstock.com/image-vector/textured-sheet-yellow-checkered-paper-600nw-2469739877.jpg");
+ color: #693f18;
+ font-family: "Pompiere", sans-serif;
+ font-size: 30px;
+ margin: auto;
+ margin-top: 30px;
+ margin-bottom: 30px;
+ padding: 10px;
+ border-radius: 25px;
+ padding: 20px;
+ width: 1080px;
+ height: 300px;
+}

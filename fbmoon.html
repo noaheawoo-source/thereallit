@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flipbook</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      background-image: url('tanglawbg.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    .flipbook {
+      width: 600px;
+      height: 400px;
+      position: relative;
+      perspective: 1500px;
+    }
+    .page {
+      width: 100%;
+      height: 100%;
+      background: white;
+      position: absolute;
+      top: 0;
+      left: 0;
+      backface-visibility: hidden;
+      transform-origin: left;
+      transition: transform 0.6s;
+      box-shadow: 0 0 8px rgba(0,0,0,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .page img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .page.flipped {
+      transform: rotateY(-180deg);
+    }
+    .controls {
+      margin-top: 20px;
+    }
+    button {
+      padding: 8px 16px;
+      margin: 0 8px;
+      border: none;
+      border-radius: 5px;
+      background: #333;
+      color: white;
+      cursor: pointer;
+    }
+    .end-link a {
+      display: inline-block;
+      padding: 10px 20px;
+      background: #4CAF50;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="flipbook" id="flipbook"></div>
+  <div class="controls">
+    <button id="prev">Previous</button>
+    <button id="next">Next</button>
+  </div>
+
+  <script>
+    // 🔽 Replace these with your own image file paths
+    const pages = [
+      "The Moon and Me.png",
+      "The Moon and Me (1).png",
+      "The Moon and Me (2).png",
+      "The Moon and Me (3).png",
+      "The Moon and Me (4).png",
+      "The Moon and Me (5).png",
+    ];
+
+    // 🔽 Link to show on the last page
+    const endLink = {
+      url: "https://example.com",
+      text: "Visit Site"
+    };
+
+    const flipbook = document.getElementById("flipbook");
+    let currentPage = 0;
+
+    // Create pages
+    pages.forEach(src => {
+      const page = document.createElement("div");
+      page.classList.add("page");
+      const img = document.createElement("img");
+      img.src = src;
+      page.appendChild(img);
+      flipbook.appendChild(page);
+    });
+
+   // Add end page with iframe
+   const endPage = document.createElement("div");
+   endPage.classList.add("page");
+
+
+// Example: embed a website (Google Form in this case)
+endPage.innerHTML = `
+  <div class="end-iframe" style="max-width:700px; margin:auto;">
+    <iframe 
+      src="https://docs.google.com/forms/d/e/1FAIpQLSfJ_2acSWlqeF5agf4toSZst1ds5wCp3s9AXlRe9WLcUPUeGA/viewform?embedded=true"
+      width="600" 
+      height="400" 
+      style="border:none; border-radius:12px; display:block; margin:auto;">
+    </iframe>
+  </div>
+`;
+
+flipbook.appendChild(endPage);
+
+
+    const allPages = document.querySelectorAll(".page");
+
+    function showPage(n) {
+      allPages.forEach((page, i) => {
+        page.style.zIndex = pages.length - i; // Stack order
+        if (i < n) {
+          page.classList.add("flipped");
+        } else {
+          page.classList.remove("flipped");
+        }
+      });
+    }
+
+    document.getElementById("next").addEventListener("click", () => {
+      if (currentPage < allPages.length) {
+        currentPage++;
+        showPage(currentPage);
+      }
+    });
+
+    document.getElementById("prev").addEventListener("click", () => {
+      if (currentPage > 0) {
+        currentPage--;
+        showPage(currentPage);
+      }
+    });
+
+    showPage(currentPage);
+  </script>
+</body>
+</html>
